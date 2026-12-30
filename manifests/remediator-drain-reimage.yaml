@@ -1,0 +1,20 @@
+# Preview: change the repair sequence. Drain the node first, then reimage only
+# (no reboot, no redeploy). Delete the ConfigMap to get the defaults back.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: remediator-config
+  namespace: kube-system
+data:
+  appConfig: |
+    {
+      "cluster": {
+        "nodeNotReady": {
+          "enabled": true,
+          "repair": {
+            "cordonAndDrain": true,
+            "reimage": true
+          }
+        }
+      }
+    }

@@ -1,0 +1,9 @@
+# Broken on purpose: appConfig is not valid JSON. The docs say the last valid configuration stays in effect.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: remediator-config
+  namespace: kube-system
+data:
+  appConfig: |
+    { "cluster": { "nodeNotReady": { "enabled": true, "repair": { "reimage": true, }

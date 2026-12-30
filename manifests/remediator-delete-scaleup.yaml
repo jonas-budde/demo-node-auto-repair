@@ -1,0 +1,23 @@
+# Preview: replace the node instead of repairing it. Scale up a replacement first,
+# then delete the broken node. Do not delete if the scale-up fails.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: remediator-config
+  namespace: kube-system
+data:
+  appConfig: |
+    {
+      "cluster": {
+        "nodeNotReady": {
+          "enabled": true,
+          "repair": {
+            "delete": true,
+            "deleteOptions": {
+              "scaleUp": true,
+              "deleteIfScaleUpFailed": false
+            }
+          }
+        }
+      }
+    }
